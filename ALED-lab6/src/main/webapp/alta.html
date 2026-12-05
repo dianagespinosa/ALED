@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="estilos.css"> 
+<title> Alta </title>
+<script src="validar.js">
+</script>
+</head>
+<body>
+<section id="s1">
+<table>
+<tr>
+<td> <img src="logo.png"> </td>
+<td> <h1> Gestión Hospitalaria </h1> </td>
+</tr>
+</table>
+</section>
+<nav id='nav1'>
+<a href="index.html"> Inicio </a>
+<a href="alta.html"> Alta </a>
+<a href="baja.html"> Baja </a>
+<a href="consulta.html"> Consulta </a>
+</nav>
+<section class="main" id="s2">
+<h2> Alta </h2>
+<form name="formulario" action="alta" method="POST">
+<table>
+<tr> 
+<td> Nombre: </td>
+<td> <input type="text" name="nombre" value=""> <br> </td>
+</tr>
+<tr>
+<td> Apellidos: </td>
+<td> <input type="text" name="apellidos" value=""> <br> </td>
+</tr>
+<tr>
+<td> DNI: </td>
+<td> <input type="text" name="dni" value=""> <br> </td>
+</tr>
+<tr>
+<td> <input type="submit" name="enviar" value="Submit" onclick="return validar();"> <br> </td>
+</tr>
+</table>
+</form>
+</section>
+</body>
+</html>

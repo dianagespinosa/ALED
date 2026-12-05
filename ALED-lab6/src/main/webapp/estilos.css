@@ -1,0 +1,12 @@
+@charset "UTF-8";
+html{margin:0; padding:0;}
+
+a{padding: 0px 10px 10px 0px}
+
+body{font: 16px Georgia, serif;}
+
+header,nav,section, article{background: #eee; border: 1px
+solid #999; padding: 1%; margin-bottom: 1px; color: black;}
+
+footer{background: #eee; text-align: center;}
+
