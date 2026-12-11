@@ -54,7 +54,7 @@ public class Alta extends HttpServlet {
 		String apellido = request.getParameter("apellidos");
 		String dni = request.getParameter("dni");
 		
-		//Recupera un stream al fichero y guarda el conmtenido del fichero en un String (pagina)
+		//Recupera un stream al fichero y guarda el contenido del fichero en un String (pagina)
 		InputStream file = getServletContext().getResourceAsStream("/alta.html");
 		InputStreamReader reader1 = new InputStreamReader(file);
 		BufferedReader html = new BufferedReader(reader1);
@@ -65,7 +65,7 @@ public class Alta extends HttpServlet {
 		
 		PacienteRepository pr = (PacienteRepository) getServletContext().getAttribute("repo");
 		//2.Comprobar si el paciente ya está guardado
-		if(pr.findByDni(dni) != null) { //2.Comprobar si el paciente ya está guardado
+		if(pr.findByDni(dni) != null) {
 			//Si estaba guardado, prepara la respuesta de error
 			pagina = pagina.replace("<h2></h2>","<h2>El paciente con DNI:" + dni +" ya existe.</h2>");
 		}else {
