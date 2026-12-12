@@ -75,8 +75,8 @@ public class Alta extends HttpServlet {
 		}
 		
 		//3.Enviar la respuesta al cliente
-		PrintWriter out = response.getWriter();
 		response.setContentType("text/html");
+		PrintWriter out = response.getWriter();
 		out.println(pagina);
 		out.close();
 	}

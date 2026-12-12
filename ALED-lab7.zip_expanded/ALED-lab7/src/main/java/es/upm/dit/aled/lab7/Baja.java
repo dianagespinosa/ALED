@@ -41,21 +41,22 @@ public class Baja extends HttpServlet {
 		String opciones = "<option></option>";
 		for(Paciente p: pr.getPacientes()) { //Recorre la lista de pacientes y va modificando las opciones
 			if(pr.getPacientes().get(pr.getPacientes().size()-1) == p) {
-				pagina = pagina.replace(opciones, "<option value='" + p.getDni() + "'>" + p.getNombre() + " " + p.getApellido() + "</opciones");
+				pagina = pagina.replace(opciones, "<option value='" + p.getDni() + "'>" + p.getNombre() + "  "+ p.getApellido() + "</opciones>");
 			}else {
-			pagina = pagina.replace(opciones, "<option value='" + p.getDni() + "'>" + p.getNombre() + " " + p.getApellido() + "</opciones" + opciones);
+			pagina = pagina.replace(opciones, "<option value='" + p.getDni() + "'>" + p.getNombre() + "  "+ p.getApellido() + "</opciones>" + opciones);
 			}
 		}
 
 		//Devuelve una respuesta al cliente
-		PrintWriter out = response.getWriter();
 		response.setContentType("text/html");
+		PrintWriter out = response.getWriter();
 		out.println(pagina);
 		out.close();
 	}
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String dni = request.getParameter("dni");
+		//Recuperar valor del DNI 
+		String dni = request.getParameter("paciente");
 		
 		//Recupera un stream al fichero y guarda el contenido del fichero en un String (pagina)
 		InputStream file = getServletContext().getResourceAsStream("/baja.html");
@@ -70,15 +71,15 @@ public class Baja extends HttpServlet {
 		//2.Comprobar si el paciente ya está guardado
 		if(pr.findByDni(dni) != null) {
 			//Si estaba guardado, lo elimina
-			pr.removePaciente("dni");
+			pr.removePaciente(dni);
 			pagina = pagina.replace("<h2></h2>","<h2 style='color:green;'>El paciente con DNI:" + dni + " ha sido eliminado.</h2>");
 		}else {
 			pagina = pagina.replace("<h2></h2>","<h2 style='color:red;'>El paciente no ha podido ser eliminado.</h2>");
 		}
 		
 		//3.Enviar la respuesta al cliente
-		PrintWriter out = response.getWriter();
 		response.setContentType("text/html");
+		PrintWriter out = response.getWriter();
 		out.println(pagina);
 		out.close();
 	}
